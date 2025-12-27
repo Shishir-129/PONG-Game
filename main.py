@@ -50,8 +50,8 @@ ball.color("white")
 # ball.shapesize(stretch_wid=1,stretch_len=1)
 ball.penup()
 ball.goto(0,0)
-ball.dx=0.5   
-ball.dy=0.4   #everytime the ball moves,it moves by 2 pixels either on x or y axis
+ball.dx=0.2   
+ball.dy=0.15   #everytime the ball moves,it moves by 2 pixels either on x or y axis
 
 #Pen
 pen=turtle.Turtle()
@@ -64,7 +64,7 @@ is_running=False #initially keeping false
 
 # Start menu music
 def play_intro_music():
-    winsound.PlaySound("PONG_GAME/intromusic.wav", winsound.SND_ASYNC | winsound.SND_LOOP)
+    winsound.PlaySound("intromusic.wav", winsound.SND_ASYNC | winsound.SND_LOOP)
 
 # Stop any currently playing music
 def stop_music():
@@ -141,14 +141,14 @@ def scoring(sa,sb):
     pen.write(f"Player A : {sa}   Player B : {sb}",align="center",font=("Arial",24,"normal"))
     if (sa==7):
         global is_running
-        winsound.PlaySound("PONG_GAME/winner.wav",winsound.SND_ASYNC)
+        winsound.PlaySound("winner.wav",winsound.SND_ASYNC)
         pen.goto(0,0)
         pen.write("Player A wins.",align="center",font=("Georgia",40,"normal"))
         pen.goto(0,-50)
         pen.write("Press 'r' to Restart or 'q' to Quit.",align="center",font=("verdana",20,"normal"))
         is_running=False
     elif (sb==7):
-        winsound.PlaySound("PONG_GAME/winner.wav",winsound.SND_ASYNC)
+        winsound.PlaySound("winner.wav",winsound.SND_ASYNC)
         pen.goto(0,0)
         pen.write("Player B wins.",align="center",font=("Georgia",40,"normal"))
         pen.goto(0,-50)
@@ -186,7 +186,7 @@ def restart_game():
     global score_a, score_b, is_running
     score_a, score_b = 0, 0
     ball.goto(0, 0)
-    ball.dx, ball.dy = 0.4, 0.3
+    ball.dx, ball.dy = 0.2, 0.15
     pen.clear()
     pen.goto(0,260)
     scoring(score_a, score_b)
@@ -224,12 +224,12 @@ def main_game_loop():
 
             #Border checking of ball
             if ball.ycor()>290:
-                winsound.PlaySound("PONG_GAME/bounce02.wav",winsound.SND_ASYNC)
+                winsound.PlaySound("bounce02.wav",winsound.SND_ASYNC)
                 ball.sety(290)
                 ball.dy*=-1             #This reverses the direction
 
             if ball.ycor()<-290:
-                winsound.PlaySound("PONG_GAME/bounce02.wav",winsound.SND_ASYNC)
+                winsound.PlaySound("bounce02.wav",winsound.SND_ASYNC)
                 ball.sety(-290)
                 ball.dy*=-1  
 
@@ -247,12 +247,12 @@ def main_game_loop():
             
             #Paddle and ball collisions
             if ball.xcor()>340 and ball.xcor()<343 and ball.ycor()<paddle_b.ycor()+50 and ball.ycor()>paddle_b.ycor()-50:
-                winsound.PlaySound("PONG_GAME/bounce01.wav",winsound.SND_ASYNC)
+                winsound.PlaySound("bounce01.wav",winsound.SND_ASYNC)
                 ball.setx(340)
                 ball.dx*=-1  
 
             if ball.xcor()<-340 and ball.xcor()>-343 and ball.ycor()<paddle_a.ycor()+50 and ball.ycor()>paddle_a.ycor()-50:
-                winsound.PlaySound("PONG_GAME/bounce01.wav",winsound.SND_ASYNC)
+                winsound.PlaySound("bounce01.wav",winsound.SND_ASYNC)
                 ball.setx(-340)
                 ball.dx*=-1
 
